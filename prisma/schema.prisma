@@ -19,6 +19,7 @@ enum Role {
 }
 
 enum Permission {
+  ALL 
   CREATE_STAFF
   READ_STAFF
   UPDATE_STAFF
@@ -42,8 +43,9 @@ model User {
   lastName String
   password String
   role Role @default(CUSTOMER)
-  imgae String @default("/images/default_user.png")
+  image String @default("/images/default_user.png")
   permissions Permission[] @default([])
+  status Status @default(ACTIVE)
   createdAt DateTime @default(now())
   lastLogin DateTime?
 
