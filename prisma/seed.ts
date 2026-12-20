@@ -1,4 +1,9 @@
-/*import { PrismaClient, Prisma } from "../app/generated/prisma/client";
+import {
+  PrismaClient,
+  Prisma,
+  Role,
+  Permission,
+} from "../app/generated/prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
 import "dotenv/config";
 
@@ -12,36 +17,12 @@ const prisma = new PrismaClient({
 
 const userData: Prisma.UserCreateInput[] = [
   {
-    name: "Alice",
-    email: "alice@prisma.io",
-    posts: {
-      create: [
-        {
-          title: "Join the Prisma Discord",
-          content: "https://pris.ly/discord",
-          published: true,
-        },
-        {
-          title: "Prisma on YouTube",
-          content: "https://pris.ly/youtube",
-        },
-      ],
-    },
-  },
-  {
-   
     email: "admin@saloonneo.lk",
     firstName: "Admin",
     lastName: "User",
-    post: {
-      create: [
-        {
-          title: "Follow Prisma on Twitter",
-          content: "https://www.twitter.com/prisma",
-          published: true,
-        },
-      ],
-    },
+    password: "$2b$12$H.JiaUQRhTwUCflTmBMqvuR3NipxGRxiRa0EuqhEMWi9w2kObAeuW",
+    role: Role.ADMIN,
+    permissions: [Permission.ALL],
   },
 ];
 
@@ -52,4 +33,3 @@ export async function main() {
 }
 
 main();
-*/
